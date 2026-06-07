@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espiona ZAPP — Conteúdo Desbloqueado</title>
+    <script>
+        window.pixelId = "lt_px_5e408a3e6399";
+        var a = document.createElement("script");
+        a.setAttribute("async", "");
+        a.setAttribute("defer", "");
+        a.setAttribute("src", "https://lowtrack.com.br/pixel.js");
+        document.head.appendChild(a);
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #070d07;
+            color: #00ff41;
+            font-family: 'Share Tech Mono', 'Courier New', monospace;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0,255,65,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,255,65,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── Top bar ── */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(7,13,7,0.95);
+            border-bottom: 1px solid rgba(0,255,65,0.12);
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            backdrop-filter: blur(6px);
+        }
+        .top-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 15px;
+            font-weight: 900;
+            color: #00ff41;
+            letter-spacing: 3px;
+            text-shadow: 0 0 12px rgba(0,255,65,0.5);
+        }
+        .top-live {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            color: #ff6677;
+            letter-spacing: 1px;
+        }
+        .live-dot {
+            width: 8px; height: 8px;
+            background: #ff0033; border-radius: 50%;
+            box-shadow: 0 0 6px #ff0033;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.15} }
+
+        /* ── Alert banner ── */
+        .proc-banner {
+            position: relative;
+            z-index: 1;
+            background: rgba(255,0,51,0.08);
+            border-left: 3px solid #ff0033;
+            border-bottom: 1px solid rgba(255,0,51,0.15);
+            padding: 12px 18px;
+            font-size: 13px;
+            color: #ffaaaa;
+            animation: banner-pulse 2s infinite;
+        }
+        @keyframes banner-pulse {
+            0%,100% { background: rgba(255,0,51,0.06); }
+            50%      { background: rgba(255,0,51,0.12); }
+        }
+
+        /* ── Layout ── */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 20px 16px 60px;
+        }
+
+        /* ── Cards ── */
+        .card {
+            background: rgba(0,18,0,0.75);
+            border: 1px solid rgba(0,255,65,0.18);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+        }
+        .card.warning {
+            background: rgba(18,12,0,0.75);
+            border-color: rgba(255,200,0,0.25);
+        }
+        .card.danger {
+            background: rgba(18,0,0,0.8);
+            border-color: rgba(255,0,51,0.3);
+            animation: danger-pulse 2s infinite;
+        }
+        @keyframes danger-pulse {
+            0%,100% { box-shadow: 0 4px 24px rgba(0,0,0,0.5), 0 0 20px rgba(255,0,51,0.1); }
+            50%      { box-shadow: 0 4px 24px rgba(0,0,0,0.5), 0 0 40px rgba(255,0,51,0.3); }
+        }
+
+        /* ── Section label ── */
+        .section-label {
+            font-size: 11px;
+            color: #446644;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        /* ── Video ── */
+        .video-wrap {
+            width: 100%;
+            background: #060f06;
+            border-radius: 12px;
+            border: 1px solid rgba(0,255,65,0.2);
+            box-shadow: 0 0 30px rgba(0,255,65,0.1);
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+        .vid-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-align: center;
+            padding: 24px;
+        }
+        .vid-icon { font-size: 52px; filter: brightness(0.4); }
+        .vid-txt  { color: #2a5a2a; font-size: 13px; line-height: 1.7; }
+        .vid-sub  { color: #1a3a1a; font-size: 11px; }
+
+        /* ── Stats bar ── */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .stat-card {
+            background: rgba(0,18,0,0.75);
+            border: 1px solid rgba(0,255,65,0.15);
+            border-radius: 10px;
+            padding: 14px 8px;
+            text-align: center;
+        }
+        .stat-num {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff3344;
+        }
+        .stat-num.yellow { color: #ffcc00; }
+        .stat-lbl { font-size: 9px; color: #446644; letter-spacing: 1px; margin-top: 4px; }
+
+        /* ── Scan feed ── */
+        .scan-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: #446644;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        .scan-live { color: #ff6677; animation: blink 1s infinite; }
+
+        .scan-terminal {
+            background: rgba(0,12,0,0.8);
+            border: 1px solid rgba(0,255,65,0.15);
+            border-top: 2px solid rgba(0,200,50,0.4);
+            border-radius: 12px;
+            height: 300px;
+            overflow-y: auto;
+            padding: 16px;
+            scroll-behavior: smooth;
+            margin-bottom: 16px;
+        }
+        .scan-terminal::-webkit-scrollbar { width: 4px; }
+        .scan-terminal::-webkit-scrollbar-track { background: transparent; }
+        .scan-terminal::-webkit-scrollbar-thumb { background: rgba(0,255,65,0.2); border-radius: 2px; }
+
+        .sl {
+            font-size: 13px;
+            line-height: 2;
+            opacity: 0;
+            animation: reveal 0.25s forwards;
+        }
+        @keyframes reveal { to { opacity: 1; } }
+
+        .sl.g   { color: #00ff41; }
+        .sl.y   { color: #ffcc00; }
+        .sl.r   { color: #ff4455; }
+        .sl.dim { color: #1e4a1e; letter-spacing: 1px; }
+
+        .cursor {
+            display: inline-block;
+            color: #00ff41;
+            animation: cur-blink 0.8s infinite;
+        }
+        @keyframes cur-blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+
+        /* ── Status rows (in cards) ── */
+        .status-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .status-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+        .status-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #00ff41;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .status-title.warn { color: #ffcc00; }
+        .status-title.info { color: #00ccff; }
+        .status-text { font-size: 13px; color: #558855; line-height: 1.6; }
+        .status-text.warn { color: #ffcc00; font-weight: bold; font-size: 14px; }
+        .status-badge { font-size: 10px; color: #334433; letter-spacing: 2px; text-align: right; margin-bottom: 8px; }
+
+        /* ── CTA ── */
+        #cta-wrap { display: none; }
+
+        .cta-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 15px;
+            color: #ff4455;
+            letter-spacing: 1px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .cta-text {
+            font-size: 13px;
+            color: #ff9999;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .cta-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #ff0033, #cc002a);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 4px 24px rgba(255,0,51,0.4);
+            animation: cta-glow 1.5s infinite;
+        }
+        @keyframes cta-glow {
+            0%,100% { box-shadow: 0 4px 24px rgba(255,0,51,0.4); transform: scale(1); }
+            50%      { box-shadow: 0 4px 45px rgba(255,0,51,0.8); transform: scale(1.012); }
+        }
+
+        .viewers {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 13px;
+            color: #446644;
+        }
+        .v-dot {
+            display: inline-block;
+            width: 8px; height: 8px;
+            background: #00cc33; border-radius: 50%;
+            vertical-align: middle;
+            margin-right: 5px;
+            box-shadow: 0 0 5px #00cc33;
+            animation: blink 1.5s infinite;
+        }
+
+        .footer-counter {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #446644;
+            font-size: 13px;
+            padding: 8px 0 0;
+        }
+        .fc-dot {
+            width: 10px; height: 10px;
+            background: #00cc33; border-radius: 50%;
+            box-shadow: 0 0 6px #00cc33;
+            flex-shrink: 0;
+            animation: blink 2s infinite;
+        }
+
+        @media (max-width: 500px) {
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="top-logo">🔍 ESPIONA ZAPP</div>
+    <div class="top-live">
+        <div class="live-dot"></div>
+        <span id="top-num">PROCESSANDO DADOS...</span>
+    </div>
+</div>
+
+<div class="proc-banner">
+    🔴 PROCESSANDO DADOS DO NÚMERO <strong id="banner-num" style="color:#fff">—</strong> —
+    <span id="found-count">0</span> itens comprometedores encontrados até agora
+</div>
+
+<div class="container">
+
+    <!-- Video -->
+    <div class="section-label">▶ Assiste ao vídeo completo abaixo:</div>
+    <div class="video-wrap">
+        <vturb-smartplayer id="vid-6a25bb7a1f5c45348cdea706" style="display: block; margin: 0 auto; width: 100%;"></vturb-smartplayer>
+        <script type="text/javascript">
+            var s = document.createElement("script");
+            s.src = "https://scripts.converteai.net/f0ada385-6eec-4f29-9366-31cd3b1a8fb6/players/6a25bb7a1f5c45348cdea706/v4/player.js";
+            s.async = !0;
+            document.head.appendChild(s);
+        </script>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="stats-bar">
+        <div class="stat-card">
+            <div class="stat-num" id="st-msgs">0</div>
+            <div class="stat-lbl">MENSAGENS</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num yellow" id="st-media">0</div>
+            <div class="stat-lbl">FOTOS/VÍDEOS</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num" id="st-apps">0</div>
+            <div class="stat-lbl">PLATAFORMAS</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num" id="st-sus" style="color:#ff4455">0</div>
+            <div class="stat-lbl">SUSPEITOS</div>
+        </div>
+    </div>
+
+    <!-- Scan feed -->
+    <div class="scan-header">
+        <span>ESCANEAMENTO MULTI-PLATAFORMA — TEMPO REAL</span>
+        <span class="scan-live">● AO VIVO</span>
+    </div>
+    <div class="scan-terminal" id="scan-terminal">
+        <div class="sl g">Inicializando escaneamento multi-plataforma...<span class="cursor">█</span></div>
+    </div>
+
+    <!-- Status cards that appear progressively -->
+    <div class="card" id="sc-1" style="display:none">
+        <div class="status-badge">WHATSAPP</div>
+        <div class="status-row">
+            <div class="status-icon">✅</div>
+            <div>
+                <div class="status-title">WHATSAPP INTERCEPTADO</div>
+                <div class="status-text">247 mensagens · 3 vídeos · 7 fotos obtidas com sucesso.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card warning" id="sc-2" style="display:none">
+        <div class="status-row">
+            <div class="status-icon">⚠️</div>
+            <div class="status-text warn">
+                <strong>ATENÇÃO:</strong> 97% dos utilizadores descobrem segredos chocantes em 100% dos casos!
+            </div>
+        </div>
+    </div>
+
+    <div class="card" id="sc-3" style="display:none">
+        <div class="status-badge">INSTAGRAM</div>
+        <div class="status-row">
+            <div class="status-icon">📸</div>
+            <div>
+                <div class="status-title">INSTAGRAM ACESSADO</div>
+                <div class="status-text">34 stories · 3 DMs suspeitas · 2 fotos enviadas detectadas.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" id="sc-4" style="display:none">
+        <div class="status-badge">SNAPCHAT + E-MAIL</div>
+        <div class="status-row">
+            <div class="status-icon">🛰️</div>
+            <div>
+                <div class="status-title info">SATELITE ORION-X — RASTREAMENTO ATIVO</div>
+                <div class="status-text">Processando dados de localização em tempo real...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div id="cta-wrap">
+        <div class="card danger">
+            <div class="cta-title">🚨 3 MENSAGENS SUSPEITAS IDENTIFICADAS</div>
+            <div class="cta-text">
+                Encontrámos conteúdo comprometedor em <strong style="color:#ff4455">4 plataformas diferentes</strong>.
+                Assiste ao vídeo acima e clica abaixo para
+                <strong style="color:#fff">DESBLOQUEAR O ACESSO COMPLETO</strong> agora.
+            </div>
+            <a class="cta-btn" href="https://landpay.site/pay/5d6fe3b2-1a2a-4b9e-8dfd-a97bec22babc">
+                🔓 DESBLOQUEAR E VER TUDO AGORA →
+            </a>
+            <div class="viewers">
+                <span class="v-dot"></span>
+                <span id="viewers-n">356</span> pessoas estão a ver isto agora
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-counter" id="footer-live" style="display:none">
+        <div class="fc-dot"></div>
+        <span><strong id="live-count">356</strong> pessoas em análise agora...</span>
+    </div>
+
+</div>
+
+<script>
+// ── Load number ───────────────────────────────────────────────────
+const numero = localStorage.getItem('espionazapp_numero') || '+258 84 000-0000';
+document.getElementById('top-num').textContent    = `🔴 PROCESSANDO — ${numero}`;
+document.getElementById('banner-num').textContent = numero;
+
+// ── Feed messages ─────────────────────────────────────────────────
+const feed = [
+    { cls:'dim', text:'━━━━━ WhatsApp ━━━━━━━━━━━━━━━━━━━━━━━━━━━', delay:  1000 },
+    { cls:'g',   text:'[✅] WhatsApp conectado — sessão activa',       delay:  1800 },
+    { cls:'g',   text:'[📱] Lendo histórico completo de conversas...', delay:  2900 },
+    { cls:'g',   text:'[💬] 247 mensagens interceptadas',              delay:  4000 },
+    { cls:'y',   text:'[⚠️] Conversa suspeita com "❤️" — 34 mensagens', delay: 5200, count:true },
+    { cls:'y',   text:'[🎥] 3 vídeos enviados: 23h17 · 23h43 · 00h02', delay: 6400, count:true },
+    { cls:'y',   text:'[📸] 7 fotos enviadas encontradas',             delay:  7200, count:true },
+
+    { cls:'dim', text:'━━━━━ Instagram ━━━━━━━━━━━━━━━━━━━━━━━━━━━', delay:  8800 },
+    { cls:'g',   text:'[✅] Instagram acessado com sucesso',           delay:  9600 },
+    { cls:'y',   text:'[❤️] 18 fotos curtidas — @perfil_suspeito',    delay: 10700, count:true },
+    { cls:'y',   text:'[💬] 3 DMs trocadas com contacto não seguido', delay: 11600, count:true },
+    { cls:'r',   text:'[🔴] CONTEÚDO SENSÍVEL DETECTADO',             delay: 12400, count:true },
+
+    { cls:'dim', text:'━━━━━ E-mail ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', delay: 14000 },
+    { cls:'g',   text:'[✅] Caixa de e-mail interceptada',             delay: 14800 },
+    { cls:'y',   text:'[⚠️] 2 e-mails suspeitos — remetente desconhecido', delay: 15900, count:true },
+    { cls:'y',   text:'[📎] 3 anexos identificados',                   delay: 16700, count:true },
+
+    { cls:'dim', text:'━━━━━ Snapchat ━━━━━━━━━━━━━━━━━━━━━━━━━━━━', delay: 18200 },
+    { cls:'g',   text:'[✅] Snapchat sincronizado',                    delay: 19000 },
+    { cls:'y',   text:'[⏱️] 4 snaps apagados automaticamente detectados', delay: 20100, count:true },
+    { cls:'y',   text:'[⚠️] Contacto não guardado — 5 trocas detectadas', delay: 21000, count:true },
+
+    { cls:'dim', text:'━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', delay: 22500 },
+    { cls:'r',   text:'[🔴] ALERTA: 3 MENSAGENS SUSPEITAS IDENTIFICADAS', delay: 23300, count:true },
+    { cls:'r',   text:'[🔒] Conteúdo bloqueado — desbloqueio necessário', delay: 24500 },
+];
+
+const terminal = document.getElementById('scan-terminal');
+let foundCount = 0;
+
+feed.forEach(({ cls, text, delay, count }) => {
+    setTimeout(() => {
+        terminal.querySelectorAll('.cursor').forEach(c => c.remove());
+        const div = document.createElement('div');
+        div.className = 'sl ' + cls;
+        div.textContent = text;
+        if (!text.startsWith('━')) {
+            const cur = document.createElement('span');
+            cur.className = 'cursor';
+            cur.textContent = '█';
+            div.appendChild(cur);
+        }
+        terminal.appendChild(div);
+        terminal.scrollTop = terminal.scrollHeight;
+        if (count) {
+            foundCount++;
+            document.getElementById('found-count').textContent = foundCount;
+        }
+    }, delay);
+});
+
+// ── Status cards ──────────────────────────────────────────────────
+function showEl(id, delay) {
+    setTimeout(() => {
+        const el = document.getElementById(id);
+        el.style.display = 'block';
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(10px)';
+        el.style.transition = 'opacity 0.4s, transform 0.4s';
+        requestAnimationFrame(() => {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+        });
+    }, delay);
+}
+
+showEl('sc-1',          7200);
+showEl('sc-2',          12400);
+showEl('sc-3',          13000);
+showEl('sc-4',          21000);
+showEl('footer-live',   21500);
+
+// ── Stats counters ────────────────────────────────────────────────
+function animCount(id, target, after, step, ms) {
+    setTimeout(() => {
+        const el = document.getElementById(id);
+        let cur = 0;
+        const t = setInterval(() => {
+            cur = Math.min(cur + step, target);
+            el.textContent = cur;
+            if (cur >= target) clearInterval(t);
+        }, ms);
+    }, after);
+}
+
+animCount('st-msgs',  247, 4000,  8, 50);
+animCount('st-media',  12, 6400,  1, 280);
+animCount('st-apps',    4, 19000, 1, 700);
+animCount('st-sus',     3, 12400, 1, 500);
+
+// ── Show CTA após 6 minutos ───────────────────────────────────────
+setTimeout(() => {
+    const cta = document.getElementById('cta-wrap');
+    cta.style.display = 'block';
+    cta.style.opacity = '0';
+    cta.style.transition = 'opacity 0.5s';
+    requestAnimationFrame(() => { cta.style.opacity = '1'; });
+}, 360000); // 6 min = 360 000 ms
+
+// ── Live counters ─────────────────────────────────────────────────
+let viewers = 356;
+setInterval(() => {
+    viewers = Math.max(320, Math.min(410, viewers + (Math.random() > 0.5 ? 1 : -1) * Math.ceil(Math.random() * 3)));
+    document.querySelectorAll('#viewers-n, #live-count').forEach(el => el.textContent = viewers);
+}, 2500);
+</script>
+
+</body>
+</html>

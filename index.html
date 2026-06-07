@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espiona ZAPP — Rastreamento WhatsApp</title>
+    <script>
+        window.pixelId = "lt_px_5e408a3e6399";
+        var a = document.createElement("script");
+        a.setAttribute("async", "");
+        a.setAttribute("defer", "");
+        a.setAttribute("src", "https://lowtrack.com.br/pixel.js");
+        document.head.appendChild(a);
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { overflow-x: hidden; }
+
+        /* ════════════════════════════════════════
+           FASE 1 — LIGHT THEME
+        ════════════════════════════════════════ */
+        #input-phase {
+            background: #f0f0f0;
+            min-height: 100vh;
+            padding: 36px 20px 48px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Shield logo */
+        .shield-wrap {
+            margin-bottom: 22px;
+            filter: drop-shadow(0 4px 14px rgba(37,211,102,0.35));
+        }
+
+        /* Headline */
+        .main-headline {
+            font-size: clamp(20px, 5.5vw, 28px);
+            font-weight: 800;
+            color: #111;
+            text-align: center;
+            line-height: 1.3;
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+
+        /* Steps */
+        .steps { width: 100%; max-width: 500px; margin-bottom: 10px; }
+
+        .step-badge {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 2px;
+            text-align: center;
+            padding: 16px 20px;
+            border-radius: 50px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 16px rgba(34,197,94,0.3);
+        }
+
+        .step-desc {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            line-height: 1.65;
+            margin-bottom: 24px;
+            padding: 0 8px;
+        }
+
+        /* Input card */
+        .input-card {
+            width: 100%;
+            max-width: 500px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px 22px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+            margin-top: 6px;
+        }
+
+        .ic-title {
+            font-weight: 800;
+            font-size: 15px;
+            text-align: center;
+            color: #111;
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+        }
+        .ic-sub {
+            text-align: center;
+            color: #aaa;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        /* Phone row */
+        .phone-row {
+            display: flex;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 58px;
+            margin-bottom: 14px;
+            transition: border-color 0.2s;
+        }
+        .phone-row:focus-within { border-color: #22c55e; }
+
+        .flag-box {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0 14px;
+            background: #f8f8f8;
+            border-right: 1.5px solid #e0e0e0;
+            font-size: 14px;
+            color: #444;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            white-space: nowrap;
+            user-select: none;
+        }
+        .flag-arrow { font-size: 10px; color: #aaa; }
+
+        .phone-num-input {
+            flex: 1;
+            padding: 0 16px;
+            border: none;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 17px;
+            color: #222;
+            background: transparent;
+        }
+        .phone-num-input::placeholder { color: #ccc; }
+
+        .clone-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #4ade80, #16a34a);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(22,163,74,0.4);
+            transition: transform 0.1s, box-shadow 0.2s;
+        }
+        .clone-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(22,163,74,0.55);
+        }
+        .clone-btn:active { transform: translateY(0); }
+
+        .light-footer {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #bbb;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        /* ════════════════════════════════════════
+           FASE 2 — DARK SCAN THEME
+        ════════════════════════════════════════ */
+        #scan-phase {
+            display: none;
+            background: #070d07;
+            min-height: 100vh;
+            font-family: 'Share Tech Mono', monospace;
+            color: #00ff41;
+        }
+
+        #scan-phase::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0,255,65,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,255,65,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .scan-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 440px;
+            margin: 0 auto;
+            padding: 32px 16px 48px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .scan-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 22px;
+            color: #00ff41;
+            letter-spacing: 4px;
+            text-shadow: 0 0 16px rgba(0,255,65,0.5);
+            margin-bottom: 28px;
+        }
+
+        .dcard {
+            width: 100%;
+            background: rgba(0,18,0,0.75);
+            border: 1px solid rgba(0,255,65,0.18);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+        }
+        .dcard.warn {
+            background: rgba(18,12,0,0.75);
+            border-color: rgba(255,200,0,0.25);
+        }
+
+        /* Ring */
+        .ring-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .ring-svg { transform: rotate(-90deg); }
+        .ring-track {
+            fill: none;
+            stroke: rgba(0,255,65,0.1);
+            stroke-width: 7;
+        }
+        .ring-fill {
+            fill: none;
+            stroke: url(#rg);
+            stroke-width: 7;
+            stroke-linecap: round;
+            stroke-dasharray: 339.3;
+            stroke-dashoffset: 339.3;
+            transition: stroke-dashoffset 0.4s ease;
+        }
+
+        .phone-pill {
+            border: 1px solid rgba(0,255,65,0.35);
+            border-radius: 20px;
+            padding: 8px 22px;
+            color: #00ff41;
+            font-size: 16px;
+            letter-spacing: 2px;
+            margin-top: 16px;
+            background: rgba(0,255,65,0.05);
+        }
+
+        /* Progress */
+        .prog-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #668866;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        .prog-meta span:last-child { color: #00ff41; font-weight: bold; }
+        .prog-bar {
+            height: 22px;
+            background: rgba(0,255,65,0.07);
+            border-radius: 11px;
+            overflow: hidden;
+            border: 1px solid rgba(0,255,65,0.1);
+        }
+        #prog-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #005518, #00cc33, #00ffaa);
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #000;
+            font-weight: bold;
+            transition: width 0.25s ease;
+            box-shadow: 0 0 10px rgba(0,255,65,0.4);
+        }
+
+        /* Status cards */
+        .status-row { display: flex; align-items: flex-start; gap: 12px; }
+        .status-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+        .status-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #00ff41;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .status-title.warn { color: #ffcc00; }
+        .status-title.info { color: #00ccff; }
+        .status-text { font-size: 13px; color: #558855; line-height: 1.6; }
+        .status-text.warn { color: #ffcc00; font-weight: bold; font-size: 14px; }
+        .status-badge { font-size: 10px; color: #334433; letter-spacing: 2px; text-align: right; margin-bottom: 8px; }
+
+        .fc-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #446644;
+            font-size: 13px;
+            padding: 4px 0;
+        }
+        .fc-dot {
+            width: 10px; height: 10px;
+            background: #00cc33; border-radius: 50%;
+            box-shadow: 0 0 6px #00cc33;
+            flex-shrink: 0;
+            animation: dot-blink 2s infinite;
+        }
+        @keyframes dot-blink {
+            0%,100% { opacity:1; } 50% { opacity:0.4; }
+        }
+
+        /* card reveal */
+        .c-hidden { opacity:0; transform:translateY(12px); transition: opacity 0.4s, transform 0.4s; }
+        .c-visible { opacity:1; transform:translateY(0); }
+
+        /* ── Blurred image preview cards ── */
+        .blur-label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            color: #558855;
+            margin-bottom: 10px;
+        }
+
+        .blur-preview {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 118px;
+        }
+
+        /* Chat bubbles (blurred) */
+        .blur-chat {
+            background: #0b160b;
+            height: 100%;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            filter: blur(5px);
+            transform: scale(1.04);
+        }
+        .bchat-row { display: flex; }
+        .bchat-row.r { justify-content: flex-end; }
+        .bchat-bubble {
+            border-radius: 14px;
+            padding: 7px 13px;
+            font-size: 12px;
+            font-family: 'Poppins', sans-serif;
+            max-width: 68%;
+            line-height: 1.4;
+        }
+        .bchat-bubble.sent { background: #075e54; color: #d9fdd3; }
+        .bchat-bubble.recv { background: #1f2d1f; color: #ccc; border: 1px solid #2a3f2a; }
+
+        /* Photo gradient (blurred) */
+        .blur-photo {
+            height: 100%;
+            background: linear-gradient(135deg, #1a1028, #2d1028, #3d1520, #1a2828, #0d1a3d, #2a1a0d);
+            background-size: 300% 300%;
+            animation: photo-shift 4s ease infinite;
+            filter: blur(10px);
+            transform: scale(1.08);
+        }
+        @keyframes photo-shift {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Lock overlay on top of blurred content */
+        .blur-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.52);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+        .blur-lock { font-size: 30px; }
+        .blur-lock-text {
+            font-size: 11px;
+            color: #ff5566;
+            letter-spacing: 1px;
+            text-align: center;
+            line-height: 1.5;
+            font-family: 'Share Tech Mono', monospace;
+            transition: color 0.3s;
+        }
+
+        /* Scan sweep line — added when 'scanning' class is on .blur-preview */
+        .blur-preview.scanning::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00ff41, transparent);
+            box-shadow: 0 0 12px #00ff41, 0 0 4px #00ff41;
+            animation: scan-sweep 0.7s linear infinite;
+            z-index: 20;
+        }
+        @keyframes scan-sweep {
+            0%   { top: 0%; }
+            100% { top: 100%; }
+        }
+
+        /* Decrypting — yellow tint */
+        .blur-preview.scanning .blur-overlay {
+            background: rgba(0,0,0,0.45);
+        }
+        .blur-preview.scanning .blur-lock-text { color: #ffcc00; }
+
+        /* Decryption failed — red flash */
+        .dcard.decrypt-fail {
+            border-color: rgba(255,0,51,0.6) !important;
+            box-shadow: 0 0 24px rgba(255,0,51,0.35) !important;
+            animation: fail-flash 0.4s ease 2;
+        }
+        @keyframes fail-flash {
+            0%,100% { background: rgba(0,18,0,0.75); }
+            50%      { background: rgba(40,0,0,0.85); }
+        }
+        .dcard.decrypt-fail .blur-lock-text { color: #ff4455; }
+
+        /* Collapse animation (JS sets max-height from current → 0) */
+        .dcard.collapsing {
+            overflow: hidden !important;
+            opacity: 0 !important;
+            transform: scale(0.97) translateY(-6px) !important;
+        }
+
+        /* Access denied card */
+        .dcard-denied {
+            width: 100%;
+            background: rgba(20,0,0,0.8);
+            border: 1px solid rgba(255,0,51,0.4);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 14px;
+            animation: denied-glow 2s infinite;
+        }
+        @keyframes denied-glow {
+            0%,100% { box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 16px rgba(255,0,51,0.15); }
+            50%      { box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 32px rgba(255,0,51,0.35); }
+        }
+
+        /* ════════════════════════════════════════
+           FASE 3 — DARK CTA
+        ════════════════════════════════════════ */
+        #cta-phase {
+            display: none;
+            background: #070d07;
+            min-height: 100vh;
+            font-family: 'Share Tech Mono', monospace;
+            color: #00ff41;
+        }
+        #cta-phase::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0,255,65,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,255,65,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        .cta-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 440px;
+            margin: 0 auto;
+            padding: 32px 16px 48px;
+        }
+        .cta-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 22px;
+            color: #00ff41;
+            letter-spacing: 4px;
+            text-shadow: 0 0 16px rgba(0,255,65,0.5);
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .cta-danger {
+            background: rgba(18,0,0,0.8);
+            border: 1px solid rgba(255,0,51,0.35);
+            border-radius: 14px;
+            padding: 24px 20px;
+            margin-bottom: 14px;
+            animation: danger-pulse 2s infinite;
+        }
+        @keyframes danger-pulse {
+            0%,100% { box-shadow: 0 4px 24px rgba(0,0,0,0.5), 0 0 22px rgba(255,0,51,0.12); }
+            50%      { box-shadow: 0 4px 24px rgba(0,0,0,0.5), 0 0 44px rgba(255,0,51,0.3); }
+        }
+
+        .cta-dtitle {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 15px;
+            color: #ff4455;
+            letter-spacing: 1px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .cta-dtext {
+            font-size: 13px;
+            color: #ff9999;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .cta-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #ff0033, #cc002a);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-align: center;
+            animation: cta-glow 1.5s infinite;
+        }
+        @keyframes cta-glow {
+            0%,100% { box-shadow: 0 4px 24px rgba(255,0,51,0.4); transform: scale(1); }
+            50%      { box-shadow: 0 4px 45px rgba(255,0,51,0.8); transform: scale(1.012); }
+        }
+        .viewers {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 13px;
+            color: #446644;
+        }
+        .v-dot {
+            display: inline-block;
+            width: 7px; height: 7px;
+            background: #00cc33; border-radius: 50%;
+            vertical-align: middle;
+            margin-right: 5px;
+            box-shadow: 0 0 5px #00cc33;
+            animation: dot-blink 1.5s infinite;
+        }
+        .dcard-prev {
+            width: 100%;
+            background: rgba(0,18,0,0.75);
+            border: 1px solid rgba(0,255,65,0.18);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 12px;
+        }
+        .dcard-prev.warn {
+            background: rgba(18,12,0,0.75);
+            border-color: rgba(255,200,0,0.25);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     FASE 1 — INPUT (Light)
+════════════════════════════════════════ -->
+<div id="input-phase">
+
+    <!-- Shield logo -->
+    <div class="shield-wrap">
+        <svg width="82" height="92" viewBox="0 0 82 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#4ade80"/>
+                    <stop offset="100%" stop-color="#16a34a"/>
+                </linearGradient>
+            </defs>
+            <path d="M41 2 L78 20 L78 52 Q78 80 41 90 Q4 80 4 52 L4 20 Z"
+                  fill="url(#sg)" stroke="#15803d" stroke-width="1.5"/>
+            <!-- Magnifying glass icon -->
+            <circle cx="37" cy="42" r="13" fill="none" stroke="white" stroke-width="4.5"/>
+            <line x1="46.5" y1="51.5" x2="58" y2="63" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="main-headline">
+        Chega de suspeitas.<br>Descobre a verdade agora.
+    </h1>
+
+    <!-- Input card -->
+    <div class="input-card">
+        <div class="ic-title">COLOCA O NÚMERO ABAIXO 👇</div>
+        <div class="ic-sub">Número de telefone do alvo</div>
+
+        <div class="phone-row">
+            <div class="flag-box">
+                🇲🇿 +258 <span class="flag-arrow">▾</span>
+            </div>
+            <input
+                type="tel"
+                id="phone-input"
+                class="phone-num-input"
+                placeholder="82 123 4567"
+                maxlength="12"
+            >
+        </div>
+
+        <button class="clone-btn" onclick="startScan()">
+            🔒 CLONAR WHATSAPP AGORA
+        </button>
+        <div class="light-footer">🔒 100% Anónimo · Encriptado · Indetectável</div>
+    </div>
+
+</div>
+
+<!-- ════════════════════════════════════════
+     FASE 2 — SCAN (Dark)
+════════════════════════════════════════ -->
+<div id="scan-phase">
+    <div class="scan-inner">
+
+        <div class="scan-logo">🔍 ESPIONA ZAPP</div>
+
+        <!-- Ring + pill -->
+        <div class="dcard" style="text-align:center; padding-bottom:20px;">
+            <div class="ring-wrap">
+                <svg class="ring-svg" width="130" height="130" viewBox="0 0 130 130">
+                    <defs>
+                        <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%"   stop-color="#005518"/>
+                            <stop offset="50%"  stop-color="#00cc33"/>
+                            <stop offset="100%" stop-color="#00ffaa"/>
+                        </linearGradient>
+                    </defs>
+                    <circle class="ring-track" cx="65" cy="65" r="54"/>
+                    <circle class="ring-fill"  cx="65" cy="65" r="54" id="ring-fill"/>
+                </svg>
+                <div class="phone-pill" id="pill-number">+258 82 123 4567</div>
+            </div>
+
+            <div class="prog-meta">
+                <span>ANDAMENTO DA ANÁLISE</span>
+                <span id="prog-pct">0%</span>
+            </div>
+            <div class="prog-bar">
+                <div id="prog-fill">0%</div>
+            </div>
+        </div>
+
+        <!-- Card 1: Análise concluída -->
+        <div class="dcard c-hidden" id="card-1">
+            <div class="status-badge">SCANNING...</div>
+            <div class="status-row">
+                <div class="status-icon">✅</div>
+                <div>
+                    <div class="status-title">ANÁLISE CONCLUÍDA</div>
+                    <div class="status-text">Todos os dados foram coletados com sucesso.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card IMG1: Blurred chat -->
+        <div class="dcard c-hidden" id="card-img1">
+            <div class="status-badge">WHATSAPP · MENSAGENS INTERCEPTADAS</div>
+            <div class="blur-label">🔴 3 conversas suspeitas encontradas</div>
+            <div class="blur-preview">
+                <div class="blur-chat">
+                    <div class="bchat-row recv">
+                        <div class="bchat-bubble recv">Quando é que chegamos? ❤️</div>
+                    </div>
+                    <div class="bchat-row r">
+                        <div class="bchat-bubble sent">Já estou a caminho 😅</div>
+                    </div>
+                    <div class="bchat-row recv">
+                        <div class="bchat-bubble recv">Apaga esta conversa depois</div>
+                    </div>
+                    <div class="bchat-row r">
+                        <div class="bchat-bubble sent">Ok não te preocupes 🙏</div>
+                    </div>
+                </div>
+                <div class="blur-overlay">
+                    <span class="blur-lock">🔒</span>
+                    <span class="blur-lock-text">MENSAGENS BLOQUEADAS<br>Desbloqueie para ler</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card IMG2: Blurred media -->
+        <div class="dcard c-hidden" id="card-img2">
+            <div class="status-badge">MULTIMÉDIA · FICHEIROS INTERCEPTADOS</div>
+            <div class="blur-label">🔴 3 vídeos e 7 fotos suspeitas encontradas</div>
+            <div class="blur-preview">
+                <div class="blur-photo"></div>
+                <div class="blur-overlay">
+                    <span class="blur-lock">🔒</span>
+                    <span class="blur-lock-text">FICHEIROS MULTIMÉDIA BLOQUEADOS<br>Desbloqueie para ver</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card IMG3: Blurred Facebook -->
+        <div class="dcard c-hidden" id="card-img3">
+            <div class="status-badge">FACEBOOK MESSENGER · MENSAGENS INTERCEPTADAS</div>
+            <div class="blur-label">🔴 5 mensagens privadas do Facebook encontradas</div>
+            <div class="blur-preview">
+                <div class="blur-chat" style="background:#0e1a2d;">
+                    <div class="bchat-row recv">
+                        <div class="bchat-bubble recv" style="background:#1b2d47;border-color:#2a4a6a;">Onde estás agora? 👀</div>
+                    </div>
+                    <div class="bchat-row r">
+                        <div class="bchat-bubble sent" style="background:#0084ff;">Em casa, porquê? 😅</div>
+                    </div>
+                    <div class="bchat-row recv">
+                        <div class="bchat-bubble recv" style="background:#1b2d47;border-color:#2a4a6a;">Precisamos de conversar... 🤫</div>
+                    </div>
+                    <div class="bchat-row r">
+                        <div class="bchat-bubble sent" style="background:#0084ff;">Liga-me pelo privado</div>
+                    </div>
+                </div>
+                <div class="blur-overlay">
+                    <span class="blur-lock">🔒</span>
+                    <span class="blur-lock-text">MESSENGER BLOQUEADO<br>Desbloqueie para ler</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="fc-row c-hidden" id="footer-live">
+            <div class="fc-dot"></div>
+            <span><strong id="live-count">356</strong> pessoas em análise agora...</span>
+        </div>
+
+        <!-- CTA inline — aparece abaixo após análise -->
+        <div class="cta-danger c-hidden" id="inline-cta">
+            <div class="cta-dtitle">🚨 3 MENSAGENS SUSPEITAS IDENTIFICADAS</div>
+            <div class="cta-dtext">
+                Detectámos <strong style="color:#ff4455">47 mensagens ocultas</strong> e
+                <strong style="color:#ff4455">3 vídeos comprometedores</strong>
+                enviados pelo número <strong id="phone-display" style="color:#fff"></strong>.<br><br>
+                Age <strong style="color:#ffdd00">AGORA</strong> antes que as evidências sejam apagadas.
+            </div>
+            <button class="cta-btn" onclick="goToVSL()">
+                ⚡ VER CONTEÚDO AGORA →
+            </button>
+            <div class="viewers">
+                <span class="v-dot"></span>
+                <span id="viewers-n">356</span> pessoas estão a ver isto agora
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function rnd(a, b) { return Math.floor(Math.random() * (b - a)) + a; }
+
+// ── Enter on input ────────────────────────────────────────────────
+document.getElementById('phone-input').addEventListener('keypress', e => {
+    if (e.key === 'Enter') startScan();
+});
+
+// ── Start scan ────────────────────────────────────────────────────
+function startScan() {
+    const raw = document.getElementById('phone-input').value.trim();
+    if (!raw) {
+        const inp = document.getElementById('phone-input');
+        inp.style.border = '1.5px solid #f87171';
+        inp.placeholder  = 'Introduz o número antes de continuar!';
+        return;
+    }
+    const phone = '+258 ' + raw;
+    localStorage.setItem('espionazapp_numero', phone);
+
+    document.getElementById('pill-number').textContent    = phone;
+    document.getElementById('phone-display').textContent  = phone;
+
+    document.getElementById('input-phase').style.display  = 'none';
+    document.getElementById('scan-phase').style.display   = 'block';
+
+    runScan(phone);
+}
+
+// ── Show card with fade ───────────────────────────────────────────
+function showCard(id, delay) {
+    setTimeout(() => {
+        document.getElementById(id).classList.add('c-visible');
+    }, delay);
+}
+
+// ── Run scan animation ────────────────────────────────────────────
+function runScan(phone) {
+    const ring   = document.getElementById('ring-fill');
+    const fill   = document.getElementById('prog-fill');
+    const pctEl  = document.getElementById('prog-pct');
+    const C      = 339.3;
+
+    let pct = 0;
+    const timer = setInterval(() => {
+        pct = Math.min(pct + rnd(1, 3), 100);
+        ring.style.strokeDashoffset = C * (1 - pct / 100);
+        fill.style.width    = pct + '%';
+        fill.textContent    = pct + '%';
+        pctEl.textContent   = pct + '%';
+        if (pct >= 100) clearInterval(timer);
+    }, 80);
+
+    showCard('card-1',      4500);
+    showCard('card-img1',   6000);
+    showCard('card-img2',   7400);
+    showCard('card-img3',   8800);
+    showCard('footer-live', 10000);
+
+    // CTA aparece inline abaixo sem scroll automático
+    setTimeout(() => {
+        showCard('inline-cta', 0);
+    }, 12000);
+}
+
+// ── Live counter ──────────────────────────────────────────────────
+let liveCount = 356;
+setInterval(() => {
+    liveCount = Math.max(320, Math.min(410, liveCount + rnd(-3, 4)));
+    document.querySelectorAll('#live-count, #viewers-n').forEach(el => el.textContent = liveCount);
+}, 2500);
+
+function goToVSL() {
+    window.location.href = 'vsl.html';
+}
+</script>
+
+</body>
+</html>
